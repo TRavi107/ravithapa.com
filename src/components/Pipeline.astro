@@ -1,0 +1,123 @@
+---
+const checks = [
+  { name: "Lint and format", tool: "ESLint, Prettier" },
+  { name: "Tests or build", tool: "Jest, Next.js" },
+  { name: "Secrets", tool: "gitleaks" },
+  { name: "Code", tool: "CodeQL" },
+  { name: "Packages", tool: "npm audit" },
+  { name: "Dockerfile", tool: "hadolint" },
+  { name: "Image", tool: "Docker, Trivy" },
+];
+const release = [
+  { name: "Build once", tool: "Docker" },
+  { name: "Scan", tool: "Trivy" },
+  { name: "Push", tool: "GHCR" },
+  { name: "List contents", tool: "Syft SBOM" },
+  { name: "Sign", tool: "cosign" },
+  { name: "Verify", tool: "cosign" },
+];
+---
+
+<figure class="pipeline">
+  <div class="panel">
+    <h3>Every pull request</h3>
+    <p>All at the same time</p>
+    <ul>
+      {checks.map(({ name, tool }) => (
+        <li>
+          <b>{name}</b>
+          <span>{tool}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <p class="gate">Required checks pass, then merge</p>
+  <div class="panel">
+    <h3>Every commit on main</h3>
+    <p>In order, stops if a step fails</p>
+    <ol>
+      {release.map(({ name, tool }) => (
+        <li>
+          <b>{name}</b>
+          <span>{tool}</span>
+        </li>
+      ))}
+    </ol>
+  </div>
+</figure>
+
+<style>
+  .pipeline {
+    margin: 24px 0;
+  }
+  h3 + p {
+    margin: 2px 0 16px;
+    color: var(--mute);
+    font-size: 14px;
+  }
+  ul,
+  ol {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+    gap: 10px;
+  }
+  ol {
+    gap: 10px 26px;
+  }
+  li {
+    position: relative;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: var(--well);
+    line-height: 1.4;
+  }
+  ul li {
+    border-top: 3px solid var(--second);
+  }
+  ol li {
+    border-top: 3px solid var(--accent);
+  }
+  ol li:not(:last-child)::after {
+    content: "\2192" / "";
+    position: absolute;
+    top: 50%;
+    right: -21px;
+    color: var(--accent);
+    font: 600 16px/1 var(--mono);
+    transform: translateY(-50%);
+  }
+  li b {
+    display: block;
+    font-size: 15px;
+  }
+  li span {
+    color: var(--mute);
+    font: 13px/1.5 var(--mono);
+  }
+  .gate {
+    padding-block: 14px;
+    color: var(--accent);
+    font: 600 14px/1.5 var(--mono);
+    text-align: center;
+  }
+  .gate::before,
+  .gate::after {
+    content: "\2193" / "";
+    display: block;
+  }
+  @media (max-width: 860px) {
+    ol {
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+    ol li:not(:last-child)::after {
+      top: auto;
+      right: auto;
+      bottom: -20px;
+      left: 50%;
+      content: "\2193" / "";
+      transform: none;
+    }
+  }
+</style>
