@@ -14,5 +14,18 @@ npm run lint     # type check and formatting
 npm run build    # static files in dist/
 ```
 
+## Docker
+
+nginx, non-root, port 8080. Runs with a read-only filesystem, only `/tmp` is writable.
+
+```
+docker build -t ravithapa.com .
+docker run --rm --read-only --tmpfs /tmp -p 8080:8080 ravithapa.com
+```
+
+`/healthz` is the health check. Security headers are in `nginx.conf`.
+
+## Where things are
+
 Text, jobs and the menu are in `src/site.ts`, projects in `src/projects.ts`, pages in `src/pages/`, colours in
 `src/styles/global.css`.
