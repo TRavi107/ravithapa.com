@@ -2,7 +2,13 @@ export const site = {
   name: "Ravi Thapa",
   role: "Technical Project Manager & Cloud Engineer",
   github: "https://github.com/TRavi107",
+  linkedin: "https://www.linkedin.com/in/ravi-thapa-314325235/",
 };
+
+export const contacts = [
+  { name: "LinkedIn", text: "Send me a message", href: site.linkedin },
+  { name: "GitHub", text: "See my code", href: site.github },
+];
 
 export const menu = [
   { label: "Work", href: "/projects/" },

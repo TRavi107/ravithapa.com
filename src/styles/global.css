@@ -715,8 +715,6 @@ main:has([value="side"]:checked) .card:not(.side) {
 }
 
 .contact {
-  display: block;
-  max-width: 400px;
   color: var(--ink);
   text-decoration: none;
 }
@@ -745,6 +743,11 @@ footer .wrap {
   display: flex;
   justify-content: space-between;
   padding-block: 24px;
+}
+
+footer .wrap div {
+  display: flex;
+  gap: 20px;
 }
 
 @media (max-width: 860px) {

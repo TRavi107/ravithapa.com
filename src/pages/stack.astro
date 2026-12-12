@@ -4,7 +4,10 @@ import Layout from "../layouts/Layout.astro";
 import { stack } from "../site";
 ---
 
-<Layout title="Stack" description="The tools Ravi Thapa works with.">
+<Layout
+  title="Stack"
+  description="The tools Ravi Thapa works with: AWS, Terraform, Docker, GitHub Actions, Trivy, cosign and more."
+>
   <PageTitle label="Stack" heading="What I work with" />
   <div class="grid">
     {stack.map(({ name, tools }) => (

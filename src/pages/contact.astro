@@ -1,17 +1,24 @@
 ---
 import PageTitle from "../components/PageTitle.astro";
 import Layout from "../layouts/Layout.astro";
-import { site } from "../site";
+import { contacts } from "../site";
 ---
 
-<Layout title="Contact" description="How to reach Ravi Thapa.">
+<Layout
+  title="Contact"
+  description="How to reach Ravi Thapa: LinkedIn for messages, GitHub for code."
+>
   <PageTitle
     label="Contact"
     heading="Get in touch"
-    intro="The easiest place to find me is GitHub."
+    intro="LinkedIn is the best place to reach me about a project or a role."
   />
-  <a class="panel contact" href={site.github}>
-    <small>GitHub</small>
-    <b>TRavi107</b>
-  </a>
+  <div class="grid">
+    {contacts.map(({ name, text, href }) => (
+      <a class="panel contact" href={href}>
+        <small>{name}</small>
+        <b>{text}</b>
+      </a>
+    ))}
+  </div>
 </Layout>
