@@ -7,5 +7,7 @@ export default defineConfig({
   integrations: [sitemap()],
   // strict CSP later, so no inline styles or scripts
   build: { inlineStylesheets: "never" },
+  // prism uses classes, shiki needs inline styles
+  markdown: { syntaxHighlight: "prism" },
   vite: { build: { assetsInlineLimit: 0 } },
 });

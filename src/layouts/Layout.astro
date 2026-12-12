@@ -5,15 +5,18 @@ import "@fontsource/sora/latin-700.css";
 import "@fontsource/jetbrains-mono/latin-400.css";
 import "@fontsource/jetbrains-mono/latin-600.css";
 import "../styles/global.css";
-import { contacts, menu, site } from "../site";
+import { getMenu } from "../posts";
+import { contacts, site } from "../site";
 
 interface Props {
   title?: string;
   description: string;
   hidden?: boolean;
+  type?: string;
 }
 
-const { title, description, hidden = false } = Astro.props;
+const { title, description, hidden = false, type = "website" } = Astro.props;
+const menu = await getMenu();
 const path = Astro.url.pathname;
 const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.role}`;
 const url = new URL(path, Astro.site);
@@ -32,7 +35,7 @@ const image = new URL("/preview.png", Astro.site);
     <title>{fullTitle}</title>
     {hidden ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={type} />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />

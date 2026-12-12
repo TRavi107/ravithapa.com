@@ -1,5 +1,5 @@
 import { planned, projects } from "../projects";
-import { contacts, credentials, jobs, menu, profile, site, stack } from "../site";
+import { contacts, credentials, jobs, profile, site, stack } from "../site";
 
 const shell = document.querySelector<HTMLElement>("#shell")!;
 const screen = document.querySelector<HTMLElement>("#screen")!;
@@ -18,7 +18,10 @@ const files: Record<string, string> = {
   "credentials.txt": credentials.map((c) => `${c.name}, ${c.detail}`).join("\n"),
   "contact.txt": contacts.map((c) => `${c.name}: ${c.href}`).join("\n"),
 };
-const pages = Object.fromEntries(menu.map((m) => [m.label.toLowerCase(), m.href]));
+const links = document.querySelectorAll<HTMLAnchorElement>(".bar nav a");
+const pages = Object.fromEntries(
+  [...links].map((a) => [a.textContent!.trim().toLowerCase(), a.pathname]),
+);
 
 const commands: Record<string, (arg: string) => string> = {
   help: () =>

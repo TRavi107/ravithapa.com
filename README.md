@@ -34,6 +34,21 @@ cosign verify ghcr.io/travi107/ravithapa.com:<sha> \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
 ```
 
+## Blog
+
+Posts are Markdown files in `src/content/blog/`, and the file name is the URL:
+
+```
+---
+title: Post title
+description: One line for the list and search results
+date: 2026-01-31
+draft: true
+---
+```
+
+Drafts only show in `npm run dev`. The blog stays out of the menu until a post has `draft: false`.
+
 ## Where things are
 
 Text, jobs and the menu are in `src/site.ts`, projects in `src/projects.ts`, pages in `src/pages/`, colours in
