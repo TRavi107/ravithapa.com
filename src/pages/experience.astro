@@ -1,0 +1,38 @@
+---
+import PageTitle from "../components/PageTitle.astro";
+import Layout from "../layouts/Layout.astro";
+import { credentials, jobs } from "../site";
+---
+
+<Layout title="Experience" description="Where Ravi Thapa has worked, and the work done there.">
+  <PageTitle
+    label="Experience"
+    heading="Where I have worked"
+    intro="From building games, to leading the teams that make them, to running the cloud they live on."
+  />
+  <ol class="timeline">
+    {jobs.map(({ when, company, role, points }) => (
+      <li class="panel">
+        <p class="label">{when}</p>
+        <h2>{company}</h2>
+        <p class="job-role">{role}</p>
+        <ul>
+          {points.map((point) => (
+            <li>{point}</li>
+          ))}
+        </ul>
+      </li>
+    ))}
+  </ol>
+  <section>
+    <h2>Certificate and degree</h2>
+    <div class="grid two">
+      {credentials.map(({ name, detail }) => (
+        <div class="panel">
+          <h3>{name}</h3>
+          <p>{detail}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+</Layout>

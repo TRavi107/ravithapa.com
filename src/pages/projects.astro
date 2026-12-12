@@ -1,11 +1,55 @@
 ---
+import PageTitle from "../components/PageTitle.astro";
 import Layout from "../layouts/Layout.astro";
+import { categories, planned, projects } from "../projects";
 ---
 
-<Layout
-  title="Projects | Ravi Thapa"
-  heading="Projects"
-  intro="Delivery and infrastructure first. Maths and games are my side interests."
->
-  <p>Project write-ups are on the way.</p>
+<Layout title="Work" description="Teams led and infrastructure built by Ravi Thapa.">
+  <PageTitle
+    label="Selected work"
+    heading="Teams led, systems built"
+    intro="Project management first, then infrastructure. Maths and games are what I do on the side."
+  />
+  <fieldset class="filter">
+    <legend class="sr">Show</legend>
+    {Object.entries(categories).map(([key, name]) => (
+      <label>
+        <input type="radio" name="category" value={key} checked={key === "featured"} />
+        <span>{name}</span>
+      </label>
+    ))}
+  </fieldset>
+  <div class="cards">
+    {projects.map((p) => (
+      <article class:list={["panel", "card", p.category, { featured: p.featured }]}>
+        <ol class="flow" aria-label="Overview">
+          {p.flow.map((step) => (
+            <li>{step}</li>
+          ))}
+        </ol>
+        <p class="meta">
+          {categories[p.category]} <span>{p.status}</span>
+        </p>
+        <h2>{p.title}</h2>
+        <p>{p.text}</p>
+        <ul class="tags">
+          {p.tools.map((tool) => (
+            <li>{tool}</li>
+          ))}
+        </ul>
+      </article>
+    ))}
+  </div>
+  <section>
+    <h2>Coming next</h2>
+    <p class="intro">Planned, not built yet. Each one moves up when there is something to show.</p>
+    <ol class="planned">
+      {planned.map(({ name, text }) => (
+        <li>
+          <b>{name}</b>
+          <span>{text}</span>
+        </li>
+      ))}
+    </ol>
+  </section>
 </Layout>

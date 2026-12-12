@@ -1,7 +1,7 @@
 # ravithapa.com
 
-My portfolio site, built with [Astro](https://astro.build). Static pages, no
-client-side JavaScript.
+My portfolio site, built with [Astro](https://astro.build). Static pages with a
+little JavaScript for the command box, pipeline demo and background.
 
 ## Run it
 
@@ -14,5 +14,5 @@ npm run lint     # type check and formatting
 npm run build    # static files in dist/
 ```
 
-Name, links and the menu are in `src/site.ts`, pages in `src/pages/`, colours in
-`src/styles/global.css`. Dark mode follows the system setting.
+Text, jobs and the menu are in `src/site.ts`, projects in `src/projects.ts`, pages in `src/pages/`, colours in
+`src/styles/global.css`.

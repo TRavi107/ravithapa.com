@@ -1,19 +1,18 @@
 ---
-import "@fontsource/mukta/latin-400.css";
-import "@fontsource/mukta/latin-600.css";
-import "@fontsource/mukta/latin-800.css";
+import "@fontsource/sora/latin-400.css";
+import "@fontsource/sora/latin-600.css";
+import "@fontsource/sora/latin-700.css";
+import "@fontsource/jetbrains-mono/latin-400.css";
+import "@fontsource/jetbrains-mono/latin-600.css";
 import "../styles/global.css";
-import Mountains from "../components/Mountains.astro";
 import { menu, site } from "../site";
 
 interface Props {
-  title: string;
-  heading: string;
-  intro: string;
-  home?: boolean;
+  title?: string;
+  description: string;
 }
 
-const { title, heading, intro, home = false } = Astro.props;
+const { title, description } = Astro.props;
 const path = Astro.url.pathname;
 ---
 
@@ -22,19 +21,20 @@ const path = Astro.url.pathname;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={intro} />
-    <meta name="theme-color" content="#f3a583" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#141433" media="(prefers-color-scheme: dark)" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0e1320" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <title>{title}</title>
+    <title>{title ? `${title} | ${site.name}` : `${site.name} | ${site.role}`}</title>
   </head>
   <body>
     <a class="skip" href="#main">
       Skip to content
     </a>
-    <div class="sky">
-      <header class="wrap">
+    <canvas id="rain" aria-hidden="true"></canvas>
+    <header class="bar">
+      <div class="wrap">
         <a class="name" href="/">
+          <span aria-hidden="true">RT</span>
           {site.name}
         </a>
         <nav aria-label="Main">
@@ -43,14 +43,12 @@ const path = Astro.url.pathname;
               {label}
             </a>
           ))}
+          <button id="rain-toggle" type="button" hidden>
+            Pause FX
+          </button>
         </nav>
-      </header>
-      <div class="wrap hero">
-        <h1>{heading}</h1>
-        <p>{intro}</p>
       </div>
-      <Mountains hillsOnly={!home} />
-    </div>
+    </header>
     <main id="main" class="wrap" tabindex="-1">
       <slot />
     </main>
@@ -60,5 +58,6 @@ const path = Astro.url.pathname;
         <a href={site.github}>GitHub</a>
       </div>
     </footer>
+    <script src="../scripts/rain.ts"></script>
   </body>
 </html>

@@ -1,13 +1,17 @@
 ---
+import PageTitle from "../components/PageTitle.astro";
 import Layout from "../layouts/Layout.astro";
+import { site } from "../site";
 ---
 
-<Layout
-  title="Contact | Ravi Thapa"
-  heading="Contact"
-  intro="The easiest place to find me is GitHub."
->
-  <p>
-    <a href="https://github.com/TRavi107">github.com/TRavi107</a>
-  </p>
+<Layout title="Contact" description="How to reach Ravi Thapa.">
+  <PageTitle
+    label="Contact"
+    heading="Get in touch"
+    intro="The easiest place to find me is GitHub."
+  />
+  <a class="panel contact" href={site.github}>
+    <small>GitHub</small>
+    <b>TRavi107</b>
+  </a>
 </Layout>
