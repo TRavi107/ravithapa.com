@@ -1,0 +1,103 @@
+---
+import PageTitle from "../../components/PageTitle.astro";
+import Pipeline from "../../components/Pipeline.astro";
+import Layout from "../../layouts/Layout.astro";
+
+const org = "https://github.com/Salon-Web-App";
+
+const facts = [
+  { name: "Type", value: "Solo demo project" },
+  { name: "Pipeline", value: "Done" },
+  { name: "Hosting", value: "In progress, not live yet" },
+];
+
+const notes = [
+  {
+    name: "One build",
+    text: "The image is built once, scanned, and that same image is pushed.",
+  },
+  {
+    name: "No signing key",
+    text: "cosign uses the GitHub workflow's identity, so there is no key to store.",
+  },
+  {
+    name: "Known problems",
+    text: "High and critical findings fail the build. The ones I can't fix yet are on a list, each with an issue.",
+  },
+  {
+    name: "Smaller image",
+    text: "npm is removed from the final image, and the app does not run as root.",
+  },
+  {
+    name: "Real database in tests",
+    text: "Backend tests run against Postgres and Redis containers instead of mocks.",
+  },
+];
+---
+
+<Layout
+  title="Salon platform"
+  description="A salon booking app by Ravi Thapa, with a pipeline that tests, scans and signs its images."
+>
+  <PageTitle
+    label="Project"
+    heading="Salon platform"
+    intro="A demo booking app for a makeup studio. I use it to practise DevSecOps."
+  />
+  <dl class="facts">
+    {facts.map(({ name, value }) => (
+      <div>
+        <dt>{name}</dt>
+        <dd>{value}</dd>
+      </div>
+    ))}
+  </dl>
+
+  <section>
+    <h2>The app</h2>
+    <p>
+      Customers can book a service, reschedule or cancel. Staff manage bookings from a backoffice.
+    </p>
+    <p>
+      Next.js frontend, Express API, a worker for reminders, PostgreSQL and Redis. Everything runs
+      in Docker.
+    </p>
+  </section>
+
+  <section>
+    <h2>The pipeline</h2>
+    <p>
+      I used to build and push images from my laptop with a script. Now GitHub Actions does it for
+      both repos.
+    </p>
+    <Pipeline />
+    <p>
+      <a href="/lab/">Try the simulation</a>
+    </p>
+  </section>
+
+  <section>
+    <h2>Notes</h2>
+    <dl class="decisions">
+      {notes.map(({ name, text }) => (
+        <div>
+          <dt>{name}</dt>
+          <dd>{text}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section>
+    <h2>Still to do</h2>
+    <ul class="list">
+      <li>Put it online from my homelab</li>
+      <li>Check the image signature when deploying</li>
+      <li>Add metrics and alerts</li>
+    </ul>
+    <p>
+      Code: <a href={`${org}/salon-backend`}>backend</a> and{" "}
+      <a href={`${org}/salon-frontend`}>frontend</a>
+    </p>
+  </section>
+</Layout>

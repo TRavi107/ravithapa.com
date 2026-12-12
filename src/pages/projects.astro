@@ -40,6 +40,11 @@ import { categories, planned, projects } from "../projects";
             <li>{tool}</li>
           ))}
         </ul>
+        {p.href && (
+          <a href={p.href} aria-label={`Read more: ${p.title}`}>
+            Read more
+          </a>
+        )}
       </article>
     ))}
   </div>

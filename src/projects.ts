@@ -14,6 +14,7 @@ export interface Project {
   flow: string[];
   text: string;
   tools: string[];
+  href?: string;
 }
 
 const real: Project[] = [
@@ -41,15 +42,16 @@ const real: Project[] = [
     status: "Done",
     featured: true,
     flow: ["build", "scan", "push", "sign"],
-    text: "CI that checks, scans and signs every image of a booking app, then publishes it with a list of what is inside.",
+    text: "CI that tests, scans and signs every image of a booking app, then publishes it with a list of what is inside.",
     tools: ["GitHub Actions", "Docker", "Trivy", "cosign"],
+    href: "/projects/salon/",
   },
   {
-    title: "Homelab production server",
+    title: "Homelab server",
     category: "infra",
     status: "In progress",
     flow: ["Cloudflare Tunnel", "Ubuntu", "Docker"],
-    text: "A small self-hosted server to run my projects in public, configured as code and backed up.",
+    text: "A small server at home to host my projects, set up with Ansible.",
     tools: ["Linux", "Ansible", "Cloudflare Tunnel"],
   },
   {

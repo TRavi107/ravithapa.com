@@ -449,6 +449,69 @@ main > section > h2 {
   line-height: 1.45;
 }
 
+/* case study */
+main > section > p,
+.list {
+  max-width: 68ch;
+}
+
+main > section > p + *,
+main > section > .list + * {
+  margin-top: 14px;
+}
+
+.list li {
+  position: relative;
+  padding: 3px 0 3px 22px;
+}
+
+.list li::before {
+  content: "";
+  position: absolute;
+  top: 0.85em;
+  left: 2px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 16px 24px;
+  padding-block: 18px;
+  border-block: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.facts dt {
+  color: var(--second);
+  font: 600 13px/1.6 var(--mono);
+}
+
+.decisions {
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.decisions div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 6px 28px;
+  padding-block: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.decisions dt {
+  font-weight: 600;
+}
+
+.decisions dd {
+  max-width: 68ch;
+  color: var(--mute);
+}
+
 /* terminal page */
 #screen {
   position: relative;
@@ -766,7 +829,8 @@ footer .wrap div {
   .bar nav a {
     padding-inline: 6px;
   }
-  .planned li {
+  .planned li,
+  .decisions div {
     grid-template-columns: minmax(0, 1fr);
   }
 }
