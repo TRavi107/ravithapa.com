@@ -25,6 +25,15 @@ docker run --rm --read-only --tmpfs /tmp -p 8080:8080 ravithapa.com
 
 `/healthz` is the health check. Security headers are in `nginx.conf`.
 
+Every commit on main is scanned, pushed to `ghcr.io/travi107/ravithapa.com:<short sha>` and
+signed. To check an image before running it:
+
+```
+cosign verify ghcr.io/travi107/ravithapa.com:<sha> \
+  --certificate-identity https://github.com/TRavi107/ravithapa.com/.github/workflows/image.yml@refs/heads/main \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com
+```
+
 ## Where things are
 
 Text, jobs and the menu are in `src/site.ts`, projects in `src/projects.ts`, pages in `src/pages/`, colours in
