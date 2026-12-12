@@ -190,7 +190,7 @@ main > section > h2 {
 .bar .wrap {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px 24px;
+  gap: 10px 8px;
   align-items: center;
   justify-content: space-between;
   padding-block: 12px;
@@ -205,21 +205,14 @@ main > section > h2 {
   text-decoration: none;
 }
 
-.name span {
-  padding: 7px 8px;
-  border-radius: 8px;
-  background: var(--accent);
-  color: var(--on-accent);
-  font: 600 14px/1.4 var(--mono);
-}
-
 .bar nav {
   display: flex;
   gap: 8px;
+  margin-left: auto;
 }
 
 .bar nav a,
-.bar nav button {
+#rain-toggle {
   padding: 8px 14px;
   border: 1px solid var(--line);
   border-radius: 8px;
@@ -232,7 +225,7 @@ main > section > h2 {
   text-decoration: none;
 }
 
-.bar nav button {
+#rain-toggle {
   min-width: 88px;
   background: none;
   color: var(--mute);
@@ -451,6 +444,51 @@ main > section > h2 {
   color: var(--mute);
   font-size: 14px;
   line-height: 1.45;
+}
+
+/* terminal page */
+#screen {
+  position: relative;
+  height: min(440px, 52vh);
+  padding: 18px 20px;
+  overflow-y: auto;
+}
+
+#screen pre {
+  margin: 0 0 14px;
+  font: 15px/1.65 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+#screen .typed {
+  margin-bottom: 4px;
+  color: var(--accent);
+}
+
+#shell .terminal {
+  margin-top: 0;
+  border-top: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.terminal .examples button {
+  padding: 4px 9px;
+  border-color: var(--line);
+  border-radius: 5px;
+  background: none;
+  color: var(--accent);
+  font: 600 14px/1.5 var(--mono);
+}
+
+.terminal .examples button:hover {
+  border-color: var(--accent);
 }
 
 /* inner pages */
@@ -714,12 +752,12 @@ footer .wrap {
     position: static;
   }
   .bar nav {
+    order: 1;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     width: 100%;
   }
-  .bar nav a,
-  .bar nav button {
+  .bar nav a {
     padding-inline: 6px;
   }
   .planned li {

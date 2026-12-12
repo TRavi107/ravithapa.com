@@ -1,7 +1,7 @@
 # ravithapa.com
 
 My portfolio site, built with [Astro](https://astro.build). Static pages with a
-little JavaScript for the command box, pipeline demo and background.
+little JavaScript for the terminal, pipeline demo and background.
 
 ## Run it
 

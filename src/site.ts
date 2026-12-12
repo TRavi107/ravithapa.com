@@ -9,6 +9,7 @@ export const menu = [
   { label: "Experience", href: "/experience/" },
   { label: "Stack", href: "/stack/" },
   { label: "Lab", href: "/lab/" },
+  { label: "Terminal", href: "/terminal/" },
   { label: "Contact", href: "/contact/" },
 ];
 

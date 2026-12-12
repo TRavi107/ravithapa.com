@@ -23,7 +23,7 @@ const path = Astro.url.pathname;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#0e1320" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <title>{title ? `${title} | ${site.name}` : `${site.name} | ${site.role}`}</title>
   </head>
   <body>
@@ -34,7 +34,7 @@ const path = Astro.url.pathname;
     <header class="bar">
       <div class="wrap">
         <a class="name" href="/">
-          <span aria-hidden="true">RT</span>
+          <img src="/icon.svg" width="38" height="38" alt="" />
           {site.name}
         </a>
         <nav aria-label="Main">
@@ -43,10 +43,10 @@ const path = Astro.url.pathname;
               {label}
             </a>
           ))}
-          <button id="rain-toggle" type="button" hidden>
-            Pause FX
-          </button>
         </nav>
+        <button id="rain-toggle" type="button" hidden>
+          Pause FX
+        </button>
       </div>
     </header>
     <main id="main" class="wrap" tabindex="-1">
