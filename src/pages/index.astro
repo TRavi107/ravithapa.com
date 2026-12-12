@@ -1,5 +1,5 @@
 ---
-import ServerStack from "../components/ServerStack.astro";
+import SecureCloud from "../components/SecureCloud.astro";
 import Layout from "../layouts/Layout.astro";
 import { menu, site, stats } from "../site";
 
@@ -39,7 +39,7 @@ const tiles = [
     </div>
     <div class="panel window">
       <p class="title">~/ravi/profile</p>
-      <ServerStack />
+      <SecureCloud />
       <ul class="tiles">
         {tiles.map(({ name, text, href }, i) => (
           <li>
