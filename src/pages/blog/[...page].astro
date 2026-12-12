@@ -1,0 +1,31 @@
+---
+import PageTitle from "../../components/PageTitle.astro";
+import Layout from "../../layouts/Layout.astro";
+import { getPosts, showDate } from "../../posts";
+
+// no posts, no page
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.length > 0 ? [{ params: { page: undefined }, props: { posts } }] : [];
+}
+
+const { posts } = Astro.props;
+---
+
+<Layout title="Blog" description="Notes by Ravi Thapa on building and running software.">
+  <PageTitle label="Blog" heading="Notes" intro="Things I have set up and how they work." />
+  <ul class="posts">
+    {posts.map(({ id, data }) => (
+      <li>
+        <time datetime={data.date.toISOString().slice(0, 10)}>{showDate(data.date)}</time>
+        <div>
+          <h2>
+            <a href={`/blog/${id}/`}>{data.title}</a>
+          </h2>
+          <p>{data.description}</p>
+          {data.draft && <p class="label">Draft</p>}
+        </div>
+      </li>
+    ))}
+  </ul>
+</Layout>

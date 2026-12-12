@@ -15,6 +15,7 @@ export const menu = [
   { label: "Experience", href: "/experience/" },
   { label: "Stack", href: "/stack/" },
   { label: "Lab", href: "/lab/" },
+  { label: "Blog", href: "/blog/" },
   { label: "Terminal", href: "/terminal/" },
   { label: "Contact", href: "/contact/" },
 ];

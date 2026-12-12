@@ -1,7 +1,10 @@
 ---
 import SecureCloud from "../components/SecureCloud.astro";
 import Layout from "../layouts/Layout.astro";
-import { menu, site, stats } from "../site";
+import { getMenu } from "../posts";
+import { site, stats } from "../site";
+
+const menu = await getMenu();
 
 const tiles = [
   { name: "Lead", text: "Teams and delivery", href: "/experience/" },
