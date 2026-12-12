@@ -12,6 +12,16 @@ export const menu = [
   { label: "Contact", href: "/contact/" },
 ];
 
+export const profile = [
+  { key: "role", value: "technical project manager" },
+  { key: "also", value: "cloud engineer" },
+  { key: "leads", value: "a team of 25+ people" },
+  { key: "runs", value: "AWS, Terraform, Linux" },
+  { key: "secures", value: "gitleaks, CodeQL, Trivy, cosign" },
+  { key: "learning", value: "observability, ECS, Kubernetes" },
+  { key: "side", value: "slot maths, games" },
+];
+
 export const stats = [
   { value: "25+", label: "People in the largest team I led" },
   { value: "4", label: "Companies" },

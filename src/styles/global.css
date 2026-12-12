@@ -349,7 +349,7 @@ main > section > h2 {
 .window {
   padding: 0;
   overflow: hidden;
-  background: linear-gradient(#141433, #46417a 70%);
+  background: var(--well);
 }
 
 .window .title {
@@ -359,19 +359,42 @@ main > section > h2 {
   font: 14px/1.5 var(--mono);
 }
 
+.readout {
+  padding: 22px 20px 12px;
+  font: 15px/1.6 var(--mono);
+}
+
+.readout p {
+  margin-bottom: 14px;
+}
+
+.readout p span {
+  color: var(--second);
+}
+
+.readout dl div {
+  display: grid;
+  grid-template-columns: 10ch minmax(0, 1fr);
+  gap: 10px;
+  padding-block: 3px;
+}
+
+.readout dt {
+  color: var(--accent);
+}
+
 .tiles {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
   padding: 16px;
-  background: #191735;
 }
 
 .tiles a {
   display: block;
   height: 100%;
   padding: 12px;
-  border: 1px solid #4a4780;
+  border: 1px solid var(--line);
   border-radius: 9px;
   color: var(--ink);
   line-height: 1.4;
@@ -394,7 +417,7 @@ main > section > h2 {
 
 .tiles span {
   display: block;
-  color: #c6c9e6;
+  color: var(--mute);
   font-size: 13px;
 }
 

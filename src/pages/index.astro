@@ -1,7 +1,6 @@
 ---
-import Mountains from "../components/Mountains.astro";
 import Layout from "../layouts/Layout.astro";
-import { menu, site, stats } from "../site";
+import { menu, profile, site, stats } from "../site";
 
 const tiles = [
   { name: "Lead", text: "Teams and delivery", href: "/experience/" },
@@ -39,7 +38,19 @@ const tiles = [
     </div>
     <div class="panel window">
       <p class="title">~/ravi/profile</p>
-      <Mountains />
+      <div class="readout">
+        <p>
+          <span aria-hidden="true">$</span> cat profile.yml
+        </p>
+        <dl>
+          {profile.map(({ key, value }) => (
+            <div>
+              <dt>{key}:</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
       <ul class="tiles">
         {tiles.map(({ name, text, href }, i) => (
           <li>
