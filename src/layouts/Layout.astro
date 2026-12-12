@@ -1,0 +1,63 @@
+---
+import "@fontsource/sora/latin-400.css";
+import "@fontsource/sora/latin-600.css";
+import "@fontsource/sora/latin-700.css";
+import "@fontsource/jetbrains-mono/latin-400.css";
+import "@fontsource/jetbrains-mono/latin-600.css";
+import "../styles/global.css";
+import { menu, site } from "../site";
+
+interface Props {
+  title?: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const path = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0e1320" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <title>{title ? `${title} | ${site.name}` : `${site.name} | ${site.role}`}</title>
+  </head>
+  <body>
+    <a class="skip" href="#main">
+      Skip to content
+    </a>
+    <canvas id="rain" aria-hidden="true"></canvas>
+    <header class="bar">
+      <div class="wrap">
+        <a class="name" href="/">
+          <img src="/icon.svg" width="38" height="38" alt="" />
+          {site.name}
+        </a>
+        <nav aria-label="Main">
+          {menu.map(({ label, href }) => (
+            <a href={href} aria-current={path.startsWith(href) ? "page" : undefined}>
+              {label}
+            </a>
+          ))}
+        </nav>
+        <button id="rain-toggle" type="button" hidden>
+          Pause FX
+        </button>
+      </div>
+    </header>
+    <main id="main" class="wrap" tabindex="-1">
+      <slot />
+    </main>
+    <footer>
+      <div class="wrap">
+        <span>{site.name}</span>
+        <a href={site.github}>GitHub</a>
+      </div>
+    </footer>
+    <script src="../scripts/rain.ts"></script>
+  </body>
+</html>

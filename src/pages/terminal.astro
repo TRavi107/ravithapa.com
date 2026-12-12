@@ -1,0 +1,38 @@
+---
+import PageTitle from "../components/PageTitle.astro";
+import Layout from "../layouts/Layout.astro";
+
+const examples = ["help", "ls", "cat profile.yml", "cat projects.md", "cat experience.md"];
+---
+
+<Layout title="Terminal" description="Read this site from a small terminal in the browser.">
+  <PageTitle
+    label="Terminal"
+    heading="Read it from the shell"
+    intro="The same content as the other pages. Up arrow brings back old commands, Tab completes names."
+  />
+  <div id="shell" class="panel window" hidden>
+    <p class="title">guest@ravi: ~</p>
+    <div id="screen" role="log" aria-label="Terminal output" tabindex="0">
+      <pre class="output">Type help, or pick a command below.</pre>
+    </div>
+    <div class="terminal">
+      <form id="shell-form">
+        <label for="shell-input">guest@ravi:~$</label>
+        <input id="shell-input" autocomplete="off" autocapitalize="none" spellcheck="false" />
+        <button type="submit">Run</button>
+      </form>
+      <div class="examples">
+        {examples.map((command) => (
+          <button type="button" data-command={command}>
+            {command}
+          </button>
+        ))}
+      </div>
+    </div>
+  </div>
+  <noscript>
+    <p>The terminal needs JavaScript. Everything in it is also on the other pages.</p>
+  </noscript>
+  <script src="../scripts/terminal.ts"></script>
+</Layout>

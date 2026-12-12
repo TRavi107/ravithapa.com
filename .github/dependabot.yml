@@ -1,0 +1,21 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      timezone: Asia/Kathmandu
+    # skip releases under a week old
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 5
+    ignore:
+      # majors by hand
+      - dependency-name: "*"
+        update-types: [version-update:semver-major]
+    groups:
+      npm-minor-patch:
+        update-types: [minor, patch]
+    commit-message:
+      prefix: "chore(deps)"

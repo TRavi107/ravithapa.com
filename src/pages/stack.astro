@@ -1,0 +1,21 @@
+---
+import PageTitle from "../components/PageTitle.astro";
+import Layout from "../layouts/Layout.astro";
+import { stack } from "../site";
+---
+
+<Layout title="Stack" description="The tools Ravi Thapa works with.">
+  <PageTitle label="Stack" heading="What I work with" />
+  <div class="grid">
+    {stack.map(({ name, tools }) => (
+      <section class="panel">
+        <h2>{name}</h2>
+        <ul class="tags">
+          {tools.map((tool) => (
+            <li>{tool}</li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Layout>

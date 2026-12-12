@@ -1,0 +1,70 @@
+---
+import SecureCloud from "../components/SecureCloud.astro";
+import Layout from "../layouts/Layout.astro";
+import { menu, site, stats } from "../site";
+
+const tiles = [
+  { name: "Lead", text: "Teams and delivery", href: "/experience/" },
+  { name: "Provision", text: "Cloud and IaC", href: "/stack/" },
+  { name: "Secure", text: "Pipeline simulator", href: "/lab/" },
+];
+---
+
+<Layout description="Ravi Thapa, a technical project manager and cloud engineer moving into DevSecOps.">
+  <div class="hero">
+    <div>
+      <p class="now">Moving into DevSecOps</p>
+      <h1>
+        {site.name}
+        <span aria-hidden="true">_</span>
+      </h1>
+      <p class="role">{site.role}</p>
+      <p class="intro">
+        I lead software teams from scope to release, run the cloud their work ships on, and build
+        pipelines that check every image before it goes out.
+      </p>
+      <div class="panel terminal">
+        <form id="prompt" hidden>
+          <label for="command">guest@ravi:~$</label>
+          <input id="command" placeholder="help" autocomplete="off" autocapitalize="none" />
+          <button type="submit">Run</button>
+        </form>
+        <nav id="commands" aria-label="Shortcuts">
+          {menu.map(({ label, href }) => (
+            <a href={href}>{label.toLowerCase()}</a>
+          ))}
+        </nav>
+        <p id="prompt-output" role="status"></p>
+      </div>
+    </div>
+    <div class="panel window">
+      <p class="title">~/ravi/profile</p>
+      <SecureCloud />
+      <ul class="tiles">
+        {tiles.map(({ name, text, href }, i) => (
+          <li>
+            <a href={href}>
+              <small>0{i + 1}</small>
+              <b>{name}</b>
+              <span>{text}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <ul class="tags">
+        <li>AWS</li>
+        <li>Terraform</li>
+        <li>Docker</li>
+      </ul>
+    </div>
+  </div>
+  <dl class="stats">
+    {stats.map(({ value, label }) => (
+      <div>
+        <dt>{label}</dt>
+        <dd>{value}</dd>
+      </div>
+    ))}
+  </dl>
+  <script src="../scripts/prompt.ts"></script>
+</Layout>

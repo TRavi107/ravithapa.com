@@ -1,0 +1,60 @@
+---
+import PageTitle from "../components/PageTitle.astro";
+import Layout from "../layouts/Layout.astro";
+
+const steps = [
+  { id: "secrets", name: "Secret scan", tool: "gitleaks" },
+  { id: "code", name: "Code scan", tool: "CodeQL" },
+  { id: "build", name: "Build the image once", tool: "Docker" },
+  { id: "scan", name: "Scan that image", tool: "Trivy" },
+  { id: "push", name: "Push it", tool: "GHCR" },
+  { id: "sign", name: "Sign it", tool: "cosign" },
+];
+---
+
+<Layout title="Lab" description="A simulation of the salon platform's delivery pipeline.">
+  <PageTitle
+    label="Lab"
+    heading="Run the pipeline"
+    intro="The main steps from my salon platform, simplified. This is a simulation in your browser, nothing is deployed."
+  />
+  <div class="grid two">
+    <div class="panel">
+      <h2>Delivery pipeline</h2>
+      <ol id="pipeline">
+        {steps.map(({ id, name, tool }) => (
+          <li data-step={id}>
+            <span>
+              {name} <small>{tool}</small>
+            </span>
+            <b>Waiting</b>
+          </li>
+        ))}
+      </ol>
+      <div class="actions">
+        <button type="button" class="primary" data-run="">
+          Run pipeline
+        </button>
+        <button type="button" data-run="scan">
+          Fail the image scan
+        </button>
+      </div>
+      <p id="pipeline-result" role="status">
+        Ready
+      </p>
+    </div>
+    <div class="panel">
+      <h2>Why this order</h2>
+      <p>
+        The image is built once. The image that was scanned is the one that gets pushed and signed,
+        so nothing can change in between.
+      </p>
+      <p>
+        If the scan finds a serious problem that has a fix, the run stops before the push. The bad
+        image never reaches the registry.
+      </p>
+      <p>The signature lets a server check that an image came from this pipeline.</p>
+    </div>
+  </div>
+  <script src="../scripts/pipeline.ts"></script>
+</Layout>
